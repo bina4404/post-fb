@@ -30,6 +30,11 @@ function AccountRow({ account, run }: { account: Account; run: (p: Promise<unkno
           </label>
         )}
         {account.status === "needs_reauth" && <span className="text-sm text-red-700">Cần kết nối lại</span>}
+        {account.status === "needs_reauth" && account.platform === "google" && (
+          <span className="text-sm text-gray-600">
+            Google cứ khoảng 7 ngày lại ngắt? App Google OAuth còn ở chế độ Testing: vào Google Cloud → Google Auth Platform → Audience, bấm Publish app (In production), rồi kết nối lại.
+          </span>
+        )}
         {account.status === "paused" && (
           <span className="text-sm text-red-700">Facebook tạm chặn Page này (nghi lạm dụng): đã tạm dừng đăng. Kiểm tra Page, rồi bấm Kết nối Facebook để chạy lại.</span>
         )}

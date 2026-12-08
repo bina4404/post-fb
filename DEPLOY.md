@@ -34,7 +34,7 @@ Làm theo thứ tự. Mọi lệnh có `--remote`, `wrangler deploy` hay `wrangl
 
 - [ ] console.cloud.google.com → tạo project → **APIs & Services → Library** → bật **Google Drive API**.
 - [ ] **OAuth consent screen**: User type *External*, thêm scope `.../auth/drive.file` và `.../auth/drive.readonly`, thêm email của bạn vào *Test users*.
-- [ ] **Bắt buộc: bấm *Publish app* (chuyển sang *In production*).** Khi app còn ở *Testing*, refresh token của Google **hết hạn sau 7 ngày** và bạn sẽ phải kết nối lại mỗi tuần. `drive.file` là scope không nhạy cảm nên không cần Google xét duyệt; màn hình đồng ý có thể hiện cảnh báo "chưa xác minh", bấm tiếp tục.
+- [ ] **Bắt buộc: bấm *Publish app* (chuyển sang *In production*)** ở *Google Auth Platform → Audience*. Khi app còn ở *Testing*, refresh token của Google **hết hạn sau 7 ngày** và Google Drive sẽ tự ngắt kết nối mỗi tuần. Sau khi chuyển, bấm *Kết nối Google Drive* lại một lần để lấy refresh token mới (token cũ vẫn hết hạn theo hạn 7 ngày cũ). `drive.readonly` là scope hạn chế: app chưa được Google xác minh vẫn dùng được cho riêng bạn (dưới 100 người dùng), màn hình đồng ý sẽ hiện cảnh báo "Google chưa xác minh ứng dụng này", bấm *Nâng cao → Đi tới ứng dụng*.
 - [ ] **Credentials → Create credentials → OAuth client ID → Web application**. Authorized redirect URIs:
   - `https://tools.new2h.com/api/oauth/google/callback`
   - `http://localhost:8787/api/oauth/google/callback` (để chạy local)
